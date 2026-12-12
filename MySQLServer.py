@@ -1,9 +1,19 @@
+import os
+
 import mysql.connector
 
+
+def required_setting(name):
+    value = os.environ.get(name)
+    if not value:
+        raise SystemExit(f"Set {name} in your local environment before running this script.")
+    return value
+
+
 mydb = mysql.connector.connect(
-    host = "localhost",
-    user = "root",
-    password = "MohamedBoussetta2001@Dakhla"
+    host=os.environ.get("MYSQL_HOST", "127.0.0.1"),
+    user=required_setting("MYSQL_USER"),
+    password=required_setting("MYSQL_PASSWORD"),
 )
 
 cursor = mydb.cursor()
