@@ -65,7 +65,10 @@ Execute individual SQL task files:
 mysql -u your_username -p alx_book_store < task_2.sql
 ```
 
-### Using Python Script
+### Using the Python script
+
+Set `MYSQL_USER` and `MYSQL_PASSWORD` in your private environment for a local MySQL account that is allowed to create the exercise database. The default host is loopback. Set `MYSQL_HOST` only if your local setup uses another address.
+
 Run the Python script:
 ```bash
 python MySQLServer.py
